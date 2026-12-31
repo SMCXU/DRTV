@@ -36,6 +36,9 @@
         android:theme="@style/AppTheme.NoActionBar"
         android:usesCleartextTraffic="true">
 
+        <activity android:name=".kids.KidsActivity" android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+
         <activity
             android:name=".ui.activity.HomeActivity"
             android:exported="true"

@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.base;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import android.app.Activity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.multidex.MultiDexApplication;
@@ -72,6 +74,7 @@ public class App extends MultiDexApplication {
     private void initParams() {
         // Hawk
         Hawk.init(this).build();
+        ContentGuard.install(this);
         applyTheme();
         if (Hawk.get(HawkConfig.API_URL, "").trim().isEmpty()) {
             Hawk.put(HawkConfig.API_URL, HawkConfig.BUILTIN_API);

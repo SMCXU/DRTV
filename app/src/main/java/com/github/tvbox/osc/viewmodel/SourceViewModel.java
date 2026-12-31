@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.viewmodel;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
@@ -145,6 +147,7 @@ public class SourceViewModel extends ViewModel {
     private static AbsSortXml attachSortSource(String sourceKey, AbsSortXml sortXml) {
         if (sortXml != null) {
             sortXml.sourceKey = sourceKey;
+            if (sortXml.classes != null) ContentGuard.index(sourceKey, sortXml.classes.sortList);
         }
         return sortXml;
     }
@@ -1712,6 +1715,20 @@ public class SourceViewModel extends ViewModel {
         }
     }
 
+    // A blocked detail must not trigger automatic fallback to a different source.
+    private boolean denyRestrictedDetail(AbsXml data, String sourceKey) {
+        if (data == null || data.movie == null || data.movie.videoList == null
+                || data.movie.videoList.isEmpty() || ContentGuard.unlocked()) return false;
+        Movie.Video first = data.movie.videoList.get(0);
+        if (first == null || !ContentGuard.restricted(sourceKey, first.id, first.tid, first.type, first.name))
+            return false;
+        AbsXml denied = new AbsXml();
+        denied.sourceKey = sourceKey;
+        denied.accessDenied = true;
+        detailResult.postValue(denied);
+        return true;
+    }
+
     private void absXml(AbsXml data, String sourceKey) {
         absXml(data, sourceKey, "");
     }
@@ -1720,6 +1737,7 @@ public class SourceViewModel extends ViewModel {
         data.sourceKey = sourceKey;
         data.searchToken = searchToken;
         if (data.movie != null && data.movie.videoList != null) {
+            data.movie.videoList = ContentGuard.visible(sourceKey, data.movie.videoList);
             for (Movie.Video video : data.movie.videoList) {
                 if (video.urlBean != null && video.urlBean.infoList != null) {
                     for (Movie.Video.UrlBean.UrlInfo urlInfo : video.urlBean.infoList) {
@@ -1970,6 +1988,7 @@ public class SourceViewModel extends ViewModel {
                 xml = xml.replace("<state></state>", "<state>0</state>");
             }
             AbsXml data = (AbsXml) xstream.fromXML(xml);
+            if (result == detailResult && denyRestrictedDetail(data, sourceKey)) return null;
             absXml(data, sourceKey, searchToken);
             if (searchResult == result) {
                 EventBus.getDefault().post(new RefreshEvent(RefreshEvent.TYPE_SEARCH_RESULT, data));
@@ -2026,6 +2045,7 @@ public class SourceViewModel extends ViewModel {
             AbsJson absJson = gson.fromJson(json, new TypeToken<AbsJson>() {
             }.getType());
             AbsXml data = absJson.toAbsXml();
+            if (result == detailResult && denyRestrictedDetail(data, sourceKey)) return null;
             absXml(data, sourceKey, searchToken);
             if (searchResult == result) {
                 EventBus.getDefault().post(new RefreshEvent(RefreshEvent.TYPE_SEARCH_RESULT, data));

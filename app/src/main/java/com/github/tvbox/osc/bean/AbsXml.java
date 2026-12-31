@@ -12,6 +12,7 @@ import java.io.Serializable;
 @XStreamAlias("rss")
 public class AbsXml implements Serializable {
     public String sourceKey;
+    public transient boolean accessDenied;
     public String searchToken;
 
     @XStreamAlias("list")

@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.api;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import static com.github.tvbox.osc.util.RegexUtils.getPattern;
 
 import android.app.Activity;
@@ -335,7 +337,7 @@ public class ApiConfig {
         String apiUrl = Hawk.get(HawkConfig.LIVE_API_URL, "");
         if (apiUrl.isEmpty()) apiUrl = Hawk.get(HawkConfig.API_URL, "");
         return liveChannelGroupList == null || liveChannelGroupList.isEmpty()
-                || loadedShowEthics != Hawk.get(HawkConfig.SHOW_ETHICS_CATEGORY, false)
+                || loadedShowEthics != ContentGuard.unlocked()
                 || !apiUrl.equals(loadedLiveConfigUrl);
     }
 
@@ -1204,7 +1206,7 @@ public class ApiConfig {
     private boolean loadedShowEthics;
 
     public void loadLives(JsonArray livesArray) {
-        loadedShowEthics = Hawk.get(HawkConfig.SHOW_ETHICS_CATEGORY, false);
+        loadedShowEthics = ContentGuard.unlocked();
         liveChannelGroupList.clear();
         int groupIndex = 0;
         int channelIndex = 0;

@@ -233,7 +233,7 @@ public class SearchActivity extends BaseActivity {
                 FastClickCheckUtil.check(v);
                 String wd = wordsSwitch.getText().toString().trim();
                 if(wd.contains("热词")){
-                    ArrayList<String> hisWord= Hawk.get(HawkConfig.SEARCH_HISTORY, new ArrayList<String>());
+                    ArrayList<String> hisWord= HistoryHelper.visibleHistory();
                     if (hisWord.isEmpty()){
                         Toast.makeText(mContext, "暂无历史搜索", Toast.LENGTH_SHORT).show();
                     }else {
@@ -463,7 +463,7 @@ public class SearchActivity extends BaseActivity {
             @Override
             public void run() {
                 if (!aggregateSearchMode) return;
-                ArrayList<String> history = Hawk.get(HawkConfig.SEARCH_HISTORY, new ArrayList<String>());
+                ArrayList<String> history = HistoryHelper.visibleHistory();
                 View previous = getCurrentFocus();
                 String selected = historyWordGrid.hasFocus() && previous instanceof TextView
                         ? ((TextView) previous).getText().toString() : null;

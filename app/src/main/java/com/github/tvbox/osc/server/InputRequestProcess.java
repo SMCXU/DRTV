@@ -30,6 +30,9 @@ public class InputRequestProcess implements RequestProcess {
 
     @Override
     public NanoHTTPD.Response doResponse(NanoHTTPD.IHTTPSession session, String fileName, Map<String, String> params, Map<String, String> files) {
+        if (com.github.tvbox.osc.kids.KidsStore.active(com.github.tvbox.osc.base.App.getInstance())) {
+            return RemoteServer.createPlainTextResponse(NanoHTTPD.Response.Status.FORBIDDEN, "Children mode");
+        }
         DataReceiver mDataReceiver = remoteServer.getDataReceiver();
         switch (fileName) {
             case "/action":

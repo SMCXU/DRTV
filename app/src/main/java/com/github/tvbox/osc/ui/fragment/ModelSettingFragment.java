@@ -18,6 +18,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 
 import com.github.tvbox.osc.R;
+import com.github.tvbox.osc.kids.KidsActivity;
 import com.github.tvbox.osc.base.App;
 import com.github.tvbox.osc.util.RemoteFeedback;
 import com.github.tvbox.osc.api.ApiConfig;
@@ -162,6 +163,7 @@ public class ModelSettingFragment extends BaseLazyFragment {
     @Override
     protected void init() {
         bindCategories();
+        findViewById(R.id.kidsEntry).setOnClickListener(v -> KidsActivity.settings(getActivity()));
         tvFastSearchText = findViewById(R.id.showFastSearchText);
         tvFastSearchText.setText(Hawk.get(HawkConfig.FAST_SEARCH_MODE, true) ? "开启" : "关闭");
         tvm3u8AdText = findViewById(R.id.m3u8AdText);
@@ -177,7 +179,7 @@ public class ModelSettingFragment extends BaseLazyFragment {
         tvShowPreviewText = findViewById(R.id.showPreviewText);
         tvShowPreviewText.setText(Hawk.get(HawkConfig.SHOW_PREVIEW, true) ? "开启" : "关闭");
         tvDebugOpen = findViewById(R.id.tvDebugOpen);
-        TextView tvEthicsCategory = findViewById(R.id.tvEthicsCategory);
+
         tvMediaCodec = findViewById(R.id.tvMediaCodec);
         tvPlay = findViewById(R.id.tvPlay);
         tvRender = findViewById(R.id.tvRenderType);
@@ -202,7 +204,7 @@ public class ModelSettingFragment extends BaseLazyFragment {
         tvIjkCachePlay = findViewById(R.id.tvIjkCachePlay);
         tvMediaCodec.setText(Hawk.get(HawkConfig.IJK_CODEC, "硬解码"));
         tvDebugOpen.setText(Hawk.get(HawkConfig.DEBUG_OPEN, false) ? "已打开" : "已关闭");
-        tvEthicsCategory.setText(Hawk.get(HawkConfig.SHOW_ETHICS_CATEGORY, false) ? "显示" : "隐藏");
+
         tvApi.setText(Hawk.get(HawkConfig.API_URL, ""));
         refreshApiLineText();
 
@@ -226,10 +228,9 @@ public class ModelSettingFragment extends BaseLazyFragment {
                 tvDebugOpen.setText(Hawk.get(HawkConfig.DEBUG_OPEN, false) ? "已打开" : "已关闭");
             }
         });
-        findViewById(R.id.llEthicsCategory).setOnClickListener(v -> {
-            boolean show = !Hawk.get(HawkConfig.SHOW_ETHICS_CATEGORY, false);
-            Hawk.put(HawkConfig.SHOW_ETHICS_CATEGORY, show);
-            tvEthicsCategory.setText(show ? "显示" : "隐藏");
+        findViewById(R.id.llAbout).setOnLongClickListener(v -> {
+            KidsActivity.privateAccess(getActivity());
+            return true;
         });
         findViewById(R.id.llBackup).setVisibility(View.GONE);
         findViewById(R.id.llAbout).setOnClickListener(new View.OnClickListener() {

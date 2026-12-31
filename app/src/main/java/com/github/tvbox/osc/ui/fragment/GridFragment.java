@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.ui.fragment;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -423,6 +425,14 @@ public class GridFragment extends BaseLazyFragment {
             public void onChanged(AbsXml absXml) {
                 isRequesting = false;
                 if (absXml != null && absXml.movie != null && absXml.movie.videoList != null && absXml.movie.videoList.size() > 0) {
+                    // Some sources omit category metadata on every video in a category.
+                    if (sortData != null && (ContentGuard.category(absXml.sourceKey, sortData.id)
+                            || ContentGuard.category(absXml.sourceKey, sortData.selectedChild))) {
+                        for (Movie.Video video : absXml.movie.videoList) {
+                            ContentGuard.markRestricted(absXml.sourceKey, video.id);
+                        }
+                        if (!ContentGuard.unlocked()) { showEmpty(); return; }
+                    }
                     if (page == 1) {
                         showSuccess();
                         isLoad = true;

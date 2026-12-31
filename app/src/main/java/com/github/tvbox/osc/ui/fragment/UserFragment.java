@@ -453,7 +453,7 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
         } catch (Throwable th) {
 
         }
-        return result;
+        return com.github.tvbox.osc.util.ContentGuard.visible(null, result);
     }
 
     private View.OnFocusChangeListener focusChangeListener = new View.OnFocusChangeListener() {

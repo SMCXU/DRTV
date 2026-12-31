@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.ui.activity;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import android.Manifest;
 import android.animation.Animator;
 import android.animation.AnimatorSet;
@@ -31,6 +33,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
 import com.github.tvbox.osc.R;
+import com.github.tvbox.osc.kids.KidsActivity;
+import com.github.tvbox.osc.kids.KidsStore;
 import com.github.tvbox.osc.api.ApiConfig;
 import com.github.tvbox.osc.base.BaseActivity;
 import com.github.tvbox.osc.base.BaseLazyFragment;
@@ -156,6 +160,10 @@ public class HomeActivity extends BaseActivity {
 
     @Override
     protected void init() {
+        if (KidsStore.active(this)) {
+            KidsActivity.resumeKids(this);
+            return;
+        }
         EventBus.getDefault().register(this);
         eventBusRegistered = true;
         ControlManager.get().startServer();
@@ -182,7 +190,7 @@ public class HomeActivity extends BaseActivity {
         this.contentLayout = findViewById(R.id.contentLayout);
         this.mGridView = findViewById(R.id.mGridView);
         this.mViewPager = findViewById(R.id.mViewPager);
-        showEthicsCategory = Hawk.get(HawkConfig.SHOW_ETHICS_CATEGORY, false);
+        showEthicsCategory = ContentGuard.unlocked();
         this.sortAdapter = new SortAdapter();
         this.mGridView.setLayoutManager(new V7LinearLayoutManager(this.mContext, 0, false));
         this.mGridView.setSpacingWithMargins(0, AutoSizeUtils.dp2px(this.mContext, 10.0f));
@@ -549,7 +557,7 @@ public class HomeActivity extends BaseActivity {
             for (MovieSort.SortData data : sortAdapter.getData()) {
                 if (data.id.equals("my0")) {
                     if (Hawk.get(HawkConfig.HOME_REC, HawkConfig.DEFAULT_HOME_REC) == 1 && absXml != null && absXml.videoList != null && absXml.videoList.size() > 0) {
-                        fragments.add(UserFragment.newInstance(absXml.videoList));
+                        fragments.add(UserFragment.newInstance(ContentGuard.visible(absXml.sourceKey, absXml.videoList)));
                     } else {
                         fragments.add(UserFragment.newInstance(null));
                     }
@@ -685,7 +693,8 @@ public class HomeActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        boolean show = Hawk.get(HawkConfig.SHOW_ETHICS_CATEGORY, false);
+        if (KidsStore.active(this)) return;
+        boolean show = ContentGuard.unlocked();
         if (show != showEthicsCategory) {
             showEthicsCategory = show;
             AbsSortXml current = displayedCategories;
@@ -723,6 +732,7 @@ public class HomeActivity extends BaseActivity {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void refresh(RefreshEvent event) {
+        if (KidsStore.active(this)) return;
         if (event.type == RefreshEvent.TYPE_PUSH_URL) {
             if (ApiConfig.get().getSource("push_agent") != null) {
                 Intent newIntent = new Intent(mContext, DetailActivity.class);
@@ -936,7 +946,7 @@ public class HomeActivity extends BaseActivity {
         refreshHomeRec = false;
         if (Hawk.get(HawkConfig.HOME_REC, HawkConfig.DEFAULT_HOME_REC) != 1) return;
         if (absXml == null || absXml.videoList == null || UserFragment.homeHotVodAdapter == null) return;
-        UserFragment.homeHotVodAdapter.setNewData(absXml.videoList);
+        UserFragment.homeHotVodAdapter.setNewData(ContentGuard.visible(absXml.sourceKey, absXml.videoList));
     }
 
     private void refreshHome(final boolean restart)

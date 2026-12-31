@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.ui.activity;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import android.annotation.SuppressLint;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -33,6 +35,7 @@ import androidx.recyclerview.widget.LinearSmoothScroller;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.github.tvbox.osc.R;
+import com.github.tvbox.osc.kids.KidsActivity;
 import com.github.tvbox.osc.api.ApiConfig;
 import com.github.tvbox.osc.base.App;
 import com.github.tvbox.osc.base.BaseActivity;
@@ -203,6 +206,7 @@ public class DetailActivity extends BaseActivity {
         tvDesc = findViewById(R.id.tvDesc);
         tvSeriesSort = findViewById(R.id.mSeriesSortTv);
         tvCollect = findViewById(R.id.tvCollect);
+        findViewById(R.id.kidsAdd).setOnClickListener(v -> KidsActivity.approve(this, vodInfo, sourceKey));
         tvQuickSearch = findViewById(R.id.tvQuickSearch);
         tvChangeSource = findViewById(R.id.tvChangeSource);
         mEmptyPlayList = findViewById(R.id.mEmptyPlaylist);
@@ -890,6 +894,11 @@ public class DetailActivity extends BaseActivity {
                         && !("push_fallback".equals(absXml.sourceKey) && "push_agent".equals(sourceKey))) {
                     return;
                 }
+                if (absXml != null && absXml.accessDenied) {
+                    resetDetailFallback();
+                    finish();
+                    return;
+                }
                 if (absXml != null && absXml.movie != null && absXml.movie.videoList != null && absXml.movie.videoList.size() > 0) {
                     boolean fallbackResult = detailFallbackLoadingCandidate;
                     if (detailFallbackLoadingCandidate) {
@@ -911,6 +920,8 @@ public class DetailActivity extends BaseActivity {
                     mVideo = absXml.movie.videoList.get(0);
                     mVideo.id = vodId;
                     if (TextUtils.isEmpty(mVideo.name))mVideo.name = vod_name;
+                    if (ContentGuard.restricted(sourceKey,vodId,mVideo.tid,mVideo.type,mVideo.name)
+                            && !ContentGuard.unlocked()) { finish(); return; }
                     if (TextUtils.isEmpty(mVideo.name))mVideo.name = App.getInstance().getString(R.string.app_name);
                     vodInfo = new VodInfo();
                     routeSwitchSeries = null;

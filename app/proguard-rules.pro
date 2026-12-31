@@ -261,3 +261,7 @@
     public static int e(...);
     public static int println(...);
 }
+
+# Preserve persisted kids whitelist fields across obfuscated upgrades.
+-keep class com.github.tvbox.osc.kids.KidsStore$Film { *; }
+-keep class com.github.tvbox.osc.bean.VodInfo$VodSeries { *; }

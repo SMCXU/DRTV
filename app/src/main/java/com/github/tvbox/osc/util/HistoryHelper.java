@@ -22,7 +22,16 @@ public class HistoryHelper {
         return value;
     }
 
+    public static ArrayList<String> visibleHistory() {
+        ArrayList<String> result = new ArrayList<>();
+        for (String title : Hawk.get(HawkConfig.SEARCH_HISTORY, new ArrayList<String>())) {
+            if (ContentGuard.unlocked() || !RestrictedLabels.matches(title)) result.add(title);
+        }
+        return result;
+    }
+
     public static void setSearchHistory(String title){
+        if (ContentGuard.unlocked() || RestrictedLabels.matches(title)) return;
         // 读取历史记录
         ArrayList<String> history = Hawk.get(HawkConfig.SEARCH_HISTORY, new ArrayList<String>());
         history.remove(title);

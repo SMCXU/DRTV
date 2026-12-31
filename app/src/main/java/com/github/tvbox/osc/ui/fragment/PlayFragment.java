@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.ui.fragment;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;
@@ -1929,6 +1931,8 @@ public class PlayFragment extends BaseLazyFragment {
 
     public void play(boolean reset) {
         if(mVodInfo==null)return;
+        if (ContentGuard.restricted(sourceKey,mVodInfo.id,mVodInfo.tid,mVodInfo.type,mVodInfo.name)
+                && !ContentGuard.unlocked()) { requireActivity().finish(); return; }
         boolean reusePlayer = reusePlayerOnSwitch && !releasePlayerOnSwitch;
         reusePlayerOnSwitch = false;
         releasePlayerOnSwitch = false;

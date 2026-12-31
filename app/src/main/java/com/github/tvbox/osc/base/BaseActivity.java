@@ -91,6 +91,12 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomAd
     @Override
     protected void onResume() {
         super.onResume();
+        if (com.github.tvbox.osc.kids.KidsStore.active(this)) {
+            if (!(this instanceof com.github.tvbox.osc.ui.activity.HomeActivity)) {
+                com.github.tvbox.osc.kids.KidsActivity.resumeKids(this);
+            }
+            return;
+        }
         hideSysBar();
         changeWallpaper(false);
         if (shouldRefreshAutoSize()) {

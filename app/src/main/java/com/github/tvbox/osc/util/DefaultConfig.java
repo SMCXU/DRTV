@@ -27,20 +27,19 @@ import java.util.regex.Pattern;
  */
 public class DefaultConfig {
 
-    private static final Pattern ETHICS_CATEGORY = Pattern.compile("[伦倫]\\s*理");
-
     public static boolean isEthicsCategory(String name) {
-        return name != null && ETHICS_CATEGORY.matcher(name).find();
+        return RestrictedLabels.matches(name);
     }
 
     public static List<MovieSort.SortData> adjustSort(String sourceKey, List<MovieSort.SortData> list, boolean withMy) {
         List<MovieSort.SortData> data = new ArrayList<>();
         if (sourceKey != null && list != null) {
-            if (!Hawk.get(HawkConfig.SHOW_ETHICS_CATEGORY, false)) {
+            ContentGuard.index(sourceKey, list);
+            if (!ContentGuard.unlocked()) {
                 // Keep the cached source list intact so the switch works offline.
                 List<MovieSort.SortData> visible = new ArrayList<>();
                 for (MovieSort.SortData item : list) {
-                    if (!isEthicsCategory(item.name)) visible.add(item);
+                    if (!isEthicsCategory(item.name) && !ContentGuard.category(sourceKey, item.id)) visible.add(item);
                 }
                 list = visible;
             }

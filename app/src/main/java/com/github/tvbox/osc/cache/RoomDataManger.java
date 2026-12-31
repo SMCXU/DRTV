@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.cache;
 
+import com.github.tvbox.osc.util.ContentGuard;
+
 import android.text.TextUtils;
 
 import com.github.tvbox.osc.api.ApiConfig;
@@ -65,12 +67,13 @@ public class RoomDataManger {
     }
 
     public static VodInfo getLatestVod() {
-        List<VodRecord> rows = AppDataManager.get().getVodRecordDao().getAll(1);
-        if (rows.isEmpty()) return null;
-        VodRecord row = rows.get(0);
-        VodInfo info = readVodRecord(row);
-        if (info != null) info.sourceKey = row.sourceKey;
-        return info;
+        for (VodRecord row : AppDataManager.get().getVodRecordDao().getAll(100)) {
+            VodInfo info = readVodRecord(row);
+            if (info == null) continue;
+            info.sourceKey = row.sourceKey;
+            if (!ContentGuard.hidden(info)) return info;
+        }
+        return null;
     }
 
     public static VodInfo getVodInfo(String sourceKey, String vodId) {
@@ -123,6 +126,7 @@ public class RoomDataManger {
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
+                if (ContentGuard.hidden(info)) continue;
                 String name = getVodRecordName(info);
                 if (info != null) {
                     if (!historyMerge || TextUtils.isEmpty(name) || historyNames.add(name)) {
@@ -199,6 +203,11 @@ public class RoomDataManger {
     }
 
     public static List<VodCollect> getAllVodCollect() {
-        return AppDataManager.get().getVodCollectDao().getAll();
+        List<VodCollect> visible = new java.util.ArrayList<>();
+        for (VodCollect c : AppDataManager.get().getVodCollectDao().getAll()) {
+            if (ContentGuard.unlocked() || !ContentGuard.restricted(c.sourceKey,c.vodId,0,null,c.name))
+                visible.add(c);
+        }
+        return visible;
     }
 }
