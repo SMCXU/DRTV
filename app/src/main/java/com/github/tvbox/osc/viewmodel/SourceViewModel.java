@@ -1720,7 +1720,7 @@ public class SourceViewModel extends ViewModel {
         if (data == null || data.movie == null || data.movie.videoList == null
                 || data.movie.videoList.isEmpty() || ContentGuard.unlocked()) return false;
         Movie.Video first = data.movie.videoList.get(0);
-        if (first == null || !ContentGuard.restricted(sourceKey, first.id, first.tid, first.type, first.name))
+        if (first == null || !ContentGuard.restricted(sourceKey, first))
             return false;
         AbsXml denied = new AbsXml();
         denied.sourceKey = sourceKey;

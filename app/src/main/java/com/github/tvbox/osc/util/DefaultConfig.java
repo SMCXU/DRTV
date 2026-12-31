@@ -39,7 +39,7 @@ public class DefaultConfig {
                 // Keep the cached source list intact so the switch works offline.
                 List<MovieSort.SortData> visible = new ArrayList<>();
                 for (MovieSort.SortData item : list) {
-                    if (!isEthicsCategory(item.name) && !ContentGuard.category(sourceKey, item.id)) visible.add(item);
+                    if (!RestrictedLabels.matches(sourceKey, item.name) && !ContentGuard.category(sourceKey, item.id)) visible.add(item);
                 }
                 list = visible;
             }

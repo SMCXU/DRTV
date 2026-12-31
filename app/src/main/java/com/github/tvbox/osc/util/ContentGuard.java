@@ -36,10 +36,10 @@ public final class ContentGuard implements Application.ActivityLifecycleCallback
     public static void lock() { open = false; }
 
     public static void index(String source, List<MovieSort.SortData> list) {
-        if (source == null || list == null) return;
+        if (source == null || list == null || list.isEmpty()) return;
         Set<String> ids = new HashSet<>();
         for (MovieSort.SortData item : list) {
-            if (RestrictedLabels.matches(item.name)) ids.add(item.id);
+            if (RestrictedLabels.matches(source, item.name)) ids.add(item.id);
         }
         ids.remove(null);
         ids.remove("");
@@ -57,7 +57,7 @@ public final class ContentGuard implements Application.ActivityLifecycleCallback
 
     public static boolean category(String source, String id) {
         Set<String> ids = source == null ? null : categories.get(source);
-        return ids != null && ids.contains(id);
+        return ids == null ? RestrictedLabels.knownCategory(source, id) : ids.contains(id);
     }
 
     public static void markRestricted(String source, String id) {
@@ -68,7 +68,7 @@ public final class ContentGuard implements Application.ActivityLifecycleCallback
 
     // Collections may contain only the source and ID. Remember positive matches across restarts.
     public static boolean restricted(String source, String id, int tid, String type, String name) {
-        boolean match = RestrictedLabels.matches(type) || RestrictedLabels.matches(name)
+        boolean match = RestrictedLabels.matches(source, type) || RestrictedLabels.matches(source, name)
                 || (tid > 0 && category(source, String.valueOf(tid)));
         if (source == null || source.isEmpty() || id == null || id.isEmpty() || "0".equals(id)) return match;
         String key = source.length() + ":" + source + id;
@@ -81,11 +81,19 @@ public final class ContentGuard implements Application.ActivityLifecycleCallback
         return info != null && restricted(info.sourceKey, info.id, info.tid, info.type, info.name) && !open;
     }
 
+    public static boolean restricted(String source, Movie.Video video) {
+        String key = video.sourceKey == null || video.sourceKey.isEmpty() ? source : video.sourceKey;
+        if (RestrictedLabels.matches(key, video.genre) || RestrictedLabels.matches(key, video.tag)) {
+            markRestricted(key, video.id);
+            return true;
+        }
+        return restricted(key, video.id, video.tid, video.type, video.name);
+    }
+
     public static ArrayList<Movie.Video> visible(String source, List<Movie.Video> list) {
         ArrayList<Movie.Video> result = new ArrayList<>();
         for (Movie.Video v : list) {
-            if (v != null && (!restricted(v.sourceKey == null ? source : v.sourceKey,
-                    v.id, v.tid, v.type, v.name) || open)) result.add(v);
+            if (v != null && (!restricted(source, v) || open)) result.add(v);
         }
         return result;
     }
