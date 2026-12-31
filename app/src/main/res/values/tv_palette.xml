@@ -1,0 +1,27 @@
+<resources>
+    <color name="tv_canvas">#080E16</color>
+    <color name="tv_panel">#F5101B28</color>
+    <color name="tv_tile">#CC1B2A3B</color>
+    <color name="tv_focus">#214950</color>
+    <color name="tv_accent">#85EAD8</color>
+    <color name="tv_muted">#C0CBD5</color>
+    <color name="tv_background_start">#18333D</color>
+    <color name="tv_background_middle">#0F1B2A</color>
+    <color name="tv_hero">#101E2D</color>
+    <color name="tv_hero_mid">#F2101E2D</color>
+    <color name="tv_hero_end">#00101E2D</color>
+    <color name="tv_scrim_mid">#ED080E16</color>
+    <color name="tv_scrim_end">#00080E16</color>
+    <color name="tv_player_mask">#52080E16</color>
+    <color name="tv_badge">#DA0C1825</color>
+    <color name="tv_live_panel">#FB101B28</color>
+    <color name="tv_selected">#332CCCB2</color>
+    <color name="tv_pressed">#37636A</color>
+    <color name="tv_loading_start">#1585EAD8</color>
+    <color name="tv_loading_mid">#9085EAD8</color>
+    <color name="tv_timeline">#DF183E45</color>
+    <color name="tv_focus_edge">#FFFFFF</color>
+    <color name="tv_action_start">#FFFFFF</color>
+    <color name="tv_action_end">#FFFFFF</color>
+    <color name="tv_focus_end">#17393F</color>
+</resources>

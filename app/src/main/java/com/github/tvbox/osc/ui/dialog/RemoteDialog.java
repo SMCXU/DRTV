@@ -1,0 +1,36 @@
+package com.github.tvbox.osc.ui.dialog;
+
+import android.content.Context;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+
+import com.github.tvbox.osc.R;
+import com.github.tvbox.osc.server.ControlManager;
+import com.github.tvbox.osc.ui.tv.QRCodeGen;
+
+import org.jetbrains.annotations.NotNull;
+
+import me.jessyan.autosize.utils.AutoSizeUtils;
+
+public class RemoteDialog extends BaseDialog {
+    private ImageView ivQRCode;
+    private TextView tvAddress;
+
+    public RemoteDialog(@NonNull @NotNull Context context) {
+        super(context);
+        setContentView(R.layout.dialog_remote);
+        findViewById(R.id.dialogClose).setOnClickListener(v -> dismiss());
+        setCanceledOnTouchOutside(false);
+        ivQRCode = findViewById(R.id.ivQRCode);
+        tvAddress = findViewById(R.id.tvAddress);
+        refreshQRCode();
+    }
+
+    private void refreshQRCode() {
+        String address = ControlManager.get().getAddress(false);
+        tvAddress.setText(String.format("使用手机扫码，或在同一网络下访问\n%s", address));
+        ivQRCode.setImageBitmap(QRCodeGen.generateBitmap(address, AutoSizeUtils.mm2px(getContext(), 240), AutoSizeUtils.mm2px(getContext(), 240)));
+    }
+}

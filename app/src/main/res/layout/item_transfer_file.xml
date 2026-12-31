@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="68mm"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+    <TextView
+        android:id="@+id/transferOpen"
+        android:layout_width="0dp"
+        android:layout_height="56mm"
+        android:layout_weight="1"
+        android:background="@drawable/tv_card"
+        android:ellipsize="middle"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:paddingLeft="16mm"
+        android:paddingRight="16mm"
+        android:singleLine="true"
+        android:textColor="@android:color/white"
+        android:textSize="20mm" />
+    <TextView
+        android:id="@+id/transferDelete"
+        style="@style/TvControl"
+        android:layout_width="100mm"
+        android:layout_height="56mm"
+        android:layout_marginLeft="10mm"
+        android:text="删除" />
+</LinearLayout>

@@ -1,0 +1,71 @@
+{
+  "lives": [
+    {
+      "name": "卫视直播",
+      "type": 0,
+      "url": "asset://satellite.json"
+    }
+  ],
+  "sites": [
+    {
+      "key": "builtin_jl",
+      "name": "巨量",
+      "type": 1,
+      "api": "https://api.juliang.live/api/provide/vod/"
+    },
+    {
+      "key": "builtin_ff",
+      "name": "非凡",
+      "type": 1,
+      "api": "https://api.ffzyapi.com/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_lz",
+      "name": "量子",
+      "type": 1,
+      "api": "https://lzzyapi.com/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_dytt",
+      "name": "电影天堂",
+      "type": 1,
+      "api": "https://api.dyttcj.com/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_md",
+      "name": "魔都",
+      "type": 1,
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_uk",
+      "name": "尤酷",
+      "type": 1,
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_bf",
+      "name": "暴风",
+      "type": 1,
+      "api": "https://apibfzy.com/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_wj",
+      "name": "无尽",
+      "type": 1,
+      "api": "https://api.wujinapi.com/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_zd",
+      "name": "最大",
+      "type": 1,
+      "api": "https://api.zuidapi.com/api.php/provide/vod/"
+    },
+    {
+      "key": "builtin_ty",
+      "name": "天涯",
+      "type": 1,
+      "api": "https://tyyszy.com/api.php/provide/vod/"
+    }
+  ]
+}

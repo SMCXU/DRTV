@@ -1,0 +1,47 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/filterPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="40mm"
+        android:background="@drawable/shape_dialog_filter_bg"
+        android:orientation="vertical"
+        android:paddingLeft="38mm"
+        android:paddingTop="20mm"
+        android:paddingRight="38mm"
+        android:paddingBottom="22mm">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48mm"
+            android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="分类筛选"
+                android:textColor="@color/tv_accent"
+                android:textSize="26mm"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="确认选择或取消      返回查看结果"
+                android:textColor="@color/tv_muted"
+                android:textSize="18mm" />
+        </LinearLayout>
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusable="false">
+            <LinearLayout
+                android:id="@+id/filterRoot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

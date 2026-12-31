@@ -1,0 +1,11 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Draw above the artwork so even edge-to-edge posters retain a full focus ring. -->
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="@dimen/focus_border_2" android:color="@color/tv_focus_edge" />
+            <corners android:radius="@dimen/radius_10" />
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

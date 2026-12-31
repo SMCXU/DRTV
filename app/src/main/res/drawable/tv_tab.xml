@@ -1,0 +1,22 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape><solid android:color="@color/tv_pressed"/><stroke android:width="@dimen/focus_border_2" android:color="@color/tv_accent"/><corners android:radius="@dimen/radius_10"/></shape>
+    </item>
+    <item android:state_focused="true">
+        <shape>
+            <gradient android:angle="315" android:startColor="@color/tv_focus" android:endColor="@color/tv_focus_end"/>
+            <stroke android:width="@dimen/focus_border_2" android:color="@color/tv_focus_edge"/>
+            <corners android:radius="@dimen/radius_10"/>
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="@color/tv_selected"/>
+            <stroke android:width="@dimen/focus_border_1" android:color="@color/tv_accent"/>
+            <corners android:radius="@dimen/radius_10"/>
+        </shape>
+    </item>
+    <item>
+        <shape><solid android:color="@android:color/transparent"/><corners android:radius="@dimen/radius_10"/></shape>
+    </item>
+</selector>

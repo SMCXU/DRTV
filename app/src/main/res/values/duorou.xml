@@ -1,0 +1,4 @@
+<resources>
+    <color name="duorou_black">#0D0C0B</color>
+    <item type="mipmap" name="duorou">@drawable/app_icon</item>
+</resources>

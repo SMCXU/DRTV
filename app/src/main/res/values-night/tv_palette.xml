@@ -1,0 +1,29 @@
+<resources>
+    <color name="tv_canvas">#0C0B0A</color>
+    <color name="tv_panel">#F5181512</color>
+    <color name="tv_tile">#E629241E</color>
+    <color name="tv_focus">#62431B</color>
+    <color name="tv_accent">#FFD27A</color>
+    <color name="tv_muted">#D3C6B2</color>
+    <color name="tv_background_start">#342511</color>
+    <color name="tv_background_middle">#17130F</color>
+    <color name="tv_hero">#211B14</color>
+    <color name="tv_hero_mid">#F2211B14</color>
+    <color name="tv_hero_end">#00211B14</color>
+    <color name="tv_scrim_mid">#ED0C0B0A</color>
+    <color name="tv_scrim_end">#000C0B0A</color>
+    <color name="tv_player_mask">#520C0B0A</color>
+    <color name="tv_badge">#E51D170F</color>
+    <color name="tv_live_panel">#FB181512</color>
+    <color name="tv_selected">#33E7A647</color>
+    <color name="tv_pressed">#805921</color>
+    <color name="tv_loading_start">#15FFD27A</color>
+    <color name="tv_loading_mid">#90FFD27A</color>
+    <color name="tv_timeline">#DF422C12</color>
+    <color name="tv_focus_edge">#FFE09B</color>
+    <color name="tv_action_start">#FFF0BE</color>
+    <color name="tv_action_end">#EDAE48</color>
+    <color name="tv_focus_end">#382813</color>
+    <color name="dialog_panel_stroke">#66EAC078</color>
+    <color name="dialog_control_stroke">#40EAC078</color>
+</resources>

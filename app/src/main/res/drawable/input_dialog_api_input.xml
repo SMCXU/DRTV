@@ -1,0 +1,16 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="@color/dialog_input_bg" />
+            <corners android:radius="10mm"/>
+            <stroke android:width="@dimen/focus_border_2" android:color="@color/dialog_control_stroke_focused"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@color/dialog_input_bg"/>
+            <corners android:radius="10mm"/>
+            <stroke android:width="@dimen/focus_border_1" android:color="@color/dialog_panel_stroke"/>
+        </shape>
+    </item>
+</selector>

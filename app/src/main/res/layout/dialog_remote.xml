@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/shape_danmu_setting_bg"
+        android:orientation="vertical"
+        android:padding="@dimen/vs_30">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18mm"
+            android:gravity="center"
+            android:text="远程搜索"
+            android:textColor="@color/tv_accent"
+            android:textSize="26mm"
+            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/ivQRCode"
+            android:background="@drawable/shape_dialog_bg_main"
+            android:padding="10mm"
+            android:layout_width="@dimen/vs_240"
+            android:layout_height="@dimen/vs_240"
+            android:layout_gravity="center" />
+
+        <TextView
+            android:id="@+id/tvAddress"
+            android:layout_width="460mm"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/vs_20"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.5"
+            android:textAlignment="gravity"
+            android:textColor="@color/dialog_text_primary"
+            android:textSize="22mm"
+            tools:text="1111111111111111111111111111111111111111111111111111" />
+
+        <TextView
+            android:id="@+id/dialogClose"
+            style="@style/TvControl"
+            android:layout_width="156mm"
+            android:layout_height="52mm"
+            android:layout_gravity="center"
+            android:layout_marginTop="20mm"
+            android:text="返回" />
+    </LinearLayout>
+</FrameLayout>

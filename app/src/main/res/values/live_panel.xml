@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="live_panel_width">590mm</dimen>
+    <dimen name="live_guide_width">820mm</dimen>
+</resources>
